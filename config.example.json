@@ -1,0 +1,81 @@
+{
+  "name": "Shadow",
+  "state_dir": "state",
+  "registry": "registry.example.json",
+  "sources": [],
+  "poll_seconds": 60,
+  "settle_seconds": 10,
+  "max_file_bytes": 1000000,
+  "model": {
+    "enabled": false,
+    "provider": "example",
+    "base_url": "https://example.invalid",
+    "model": "example",
+    "daily_call_limit": 30,
+    "routing": {
+      "enabled": true,
+      "effective_date": "2026-12-18",
+      "pro_model": "deepseek-v4-pro",
+      "pro_daily_calls": 6,
+      "pro_daily_cny": 5,
+      "pro_tasks": [
+        "weekly-plan",
+        "plan-retry",
+        "compact-plan",
+        "plan-revision",
+        "complex-chat",
+        "multi-agent",
+        "complex-coordination",
+        "coordination-review",
+        "case-review"
+      ],
+      "peak_cny_per_million": {
+        "deepseek-v4-flash": [
+          0.04,
+          2,
+          8
+        ],
+        "deepseek-v4-pro": [
+          0.3,
+          9,
+          27
+        ]
+      },
+      "jev": {
+        "enabled": true,
+        "command": "jev",
+        "daily_calls": 4,
+        "min_confidence": 0.85,
+        "usd_per_million_input": 0.042,
+        "timeout_seconds": 15
+      }
+    },
+    "successor": {
+      "effective_date": "2020-01-01",
+      "provider": "deepseek",
+      "model": "deepseek-v4-flash",
+      "base_url": "https://example.invalid",
+      "disable_thinking": true
+    },
+    "fallback": {
+      "enabled": true,
+      "provider": "zai",
+      "model": "glm-5.3",
+      "base_url": "https://fallback.example.invalid"
+    }
+  },
+  "lark": {
+    "enabled": false
+  },
+  "desktop_plans": {
+    "enabled": false,
+    "transport": "local",
+    "directory": "state/plans"
+  },
+  "auto_execution": {
+    "enabled": false
+  },
+  "coordination": {
+    "enabled": false
+  }
+}

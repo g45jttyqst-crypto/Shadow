@@ -1,0 +1,13 @@
+state/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+.env*
+credentials*.json
+config.json
+agents.json
+registry.json
+.DS_Store
